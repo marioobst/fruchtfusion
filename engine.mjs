@@ -56,5 +56,5 @@ export function validGame(game) {
   if(!Number.isSafeInteger(game.nextId)||game.nextId<1||game.nextId>1e10)return false;
   const tiles=game.cells.filter(t=>t!==null);
   if(tiles.length<2||new Set(tiles.map(t=>t?.id)).size!==tiles.length)return false;
-  return tiles.every(t=>t&&typeof t==='object'&&Number.isInteger(t.id)&&t.id>0&&t.id<game.nextId&&Number.isInteger(Math.log2(t.value))&&t.value>=2&&t.value<=2**40);
+  return tiles.every(t=>t&&typeof t==='object'&&Number.isInteger(t.id)&&t.id>0&&t.id<game.nextId&&Number.isSafeInteger(t.value)&&Number.isInteger(Math.log2(t.value))&&t.value>=2&&t.value<=2**40);
 }
