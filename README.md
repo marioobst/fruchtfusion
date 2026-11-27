@@ -7,6 +7,10 @@
 - Repository: [marioobst/fruchtfusion](https://github.com/marioobst/fruchtfusion)
 - Hosting: ausschließlich **Cloudflare Workers**, automatische Veröffentlichung aus GitHub.
 
+![Fruchtfusion im Desktop-Browser](docs/screenshot-desktop.jpg)
+
+[Mobile Spielansicht](docs/screenshot-mobile.jpg)
+
 ## Spielen
 
 Wische über das vier mal vier Felder große Fruchtfeld, nutze die großen Richtungstasten oder fokussiere das Feld und drücke die Pfeiltasten beziehungsweise W A S D. Alle Früchte bewegen sich in die gewählte Richtung. Zwei gleiche Früchte verschmelzen zur nächsten. Der neue Zahlenwert zählt zu den Punkten; jede Frucht kann höchstens einmal pro Zug verschmelzen.
@@ -76,4 +80,4 @@ Mario gibt Idee, Richtung und Gestaltung vor und übernimmt die Verantwortung; A
 
 Zwölf Regel- und Speichertests bestanden. Browser-Vorschau mit echten Richtungstasten, 32 Tastaturzügen, Rückgängig-Vergleich des vollständigen Felds, Wischgeste, Speicherung über Neuladen, Opt-out und Link-Kopie geprüft. Keine Browserfehler oder Warnungen im geprüften Ablauf. Responsive Gestaltung für Handy, Tablet und Desktop; die Informationsseiten tragen denselben Footer. Native Betriebssystem-Teilen-Dialoge und physische Mobilgeräte wurden nicht getestet.
 
-Veröffentlichungsnachweis und echte Spielansichten werden nach dem ersten Workers-Lauf ergänzt.
+Veröffentlicht und live geprüft. Details, Prüfgrenzen und echte Spielansichten stehen in [docs/RELEASE.md](docs/RELEASE.md). Die Spielkarte auf obst.party und der gemeinsame Footer verbinden alle drei Spiele.
