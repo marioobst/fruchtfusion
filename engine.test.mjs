@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {move,newGame,canMove,validGame} from './engine.mjs';
+const game=values=>({cells:values.map((value,i)=>value?{value,id:i+1}:null),score:0,moves:0,nextId:17});
+const rows=(...r)=>r.flat().concat(Array(16-r.flat().length).fill(0));
+const values=g=>g.cells.map(t=>t?.value||0);
+test('four equal fruits merge into two, never twice in one turn',()=>{const result=move(game(rows([2,2,2,2])),'left',()=>0);assert.deepEqual(values(result.game).slice(0,4),[4,4,2,0]);assert.equal(result.gained,8);assert.equal(result.merged.length,2);assert.equal(result.game.moves,1);});
+test('right move merges at the far edge in the right order',()=>{const result=move(game(rows([2,2,4,0])),'right',()=>0);assert.deepEqual(values(result.game).slice(0,4),[2,0,4,4]);assert.equal(result.gained,4);});
+test('vertical gaps compress before merging',()=>{const g=game([2,0,0,0,0,0,0,0,2,0,0,0,4,0,0,0]);const r=move(g,'up',()=>0);assert.equal(r.game.cells[0].value,4);assert.equal(r.game.cells[4].value,4);assert.equal(r.gained,4);});
+test('invalid move consumes no randomness, moves or score',()=>{const g=game(rows([2,4]));let calls=0;const r=move(g,'left',()=>{calls++;return 0;});assert.equal(r.changed,false);assert.equal(r.game,g);assert.equal(calls,0);});
+test('moves leave their input unchanged for undo snapshots',()=>{const g=game(rows([2,2]));const before=JSON.stringify(g);move(g,'down',()=>.5);assert.equal(JSON.stringify(g),before);});
+test('full board is only over if no neighbor can merge',()=>{const g=game([2,4,2,4,4,2,4,2,2,4,2,4,4,2,4,2]);assert.equal(canMove(g),false);g.cells[1].value=2;assert.equal(canMove(g),true);});
+test('initial board contains two independent tiles with unique IDs',()=>{const g=newGame(()=>0);assert.equal(g.cells.filter(Boolean).length,2);assert.equal(validGame(g),true);});
+test('merging 1024 reaches the target and adds the correct score',()=>{const r=move(game(rows([1024,1024])),'left',()=>0);assert.equal(r.game.cells[0].value,2048);assert.equal(r.gained,2048);});
+test('all directions preserve fruit mass except the spawned fruit',()=>{for(const d of ['up','right','down','left']){const g=game([2,0,2,4,4,4,0,8,0,2,4,0,16,0,16,2]);const sum=x=>x.cells.reduce((n,t)=>n+(t?.value||0),0);const r=move(g,d,()=>0);assert.equal(sum(r.game),sum(g)+2);assert.equal(validGame(r.game),true);assert.equal(new Set(r.game.cells.filter(Boolean).map(t=>t.id)).size,r.game.cells.filter(Boolean).length);}});
