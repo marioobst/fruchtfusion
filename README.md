@@ -1,13 +1,13 @@
-# Fruchtfusion
+# Obst-Fusion
 
 **Eine kleine Pause. Eine große Frucht.** Ein liebevoll gestaltetes Verschiebe-Puzzle von Mario & Aik nach dem bekannten 2048-Prinzip.
 
-- Spiel: [obst.party/fruchtfusion](https://obst.party/fruchtfusion/)
+- Spiel: [obst.party/fruchtfusion](https://obst.party/obst-fusion/)
 - Spieleübersicht: [obst.party](https://obst.party/)
 - Repository: [marioobst/fruchtfusion](https://github.com/marioobst/fruchtfusion)
 - Hosting: ausschließlich **Cloudflare Workers**, automatische Veröffentlichung aus GitHub.
 
-![Fruchtfusion im Desktop-Browser](docs/screenshot-desktop.jpg)
+![Obst-Fusion im Desktop-Browser](docs/screenshot-desktop.jpg)
 
 [Mobile Spielansicht](docs/screenshot-mobile.jpg)
 
@@ -70,7 +70,7 @@ Eigene Informationsseiten erklären das tatsächliche Speicherverhalten, Cloudfl
 
 ## Quellen und Rechte
 
-Untersuchte Vorlage: [Gabriele Cirullis 2048](https://github.com/gabrielecirulli/2048), dort [MIT mit Copyright 2014 Gabriele Cirulli](https://github.com/gabrielecirulli/2048/blob/master/LICENSE.txt). Die Vorlage nennt 1024, Samings 2048 und Threes als Vorgeschichte. Fruchtfusion folgt dem Spielprinzip, übernimmt daraus jedoch keine Code-, Bild- oder Audiodateien. Engine, UI, SVG-Früchte, Animation und Speicherung wurden eigenständig implementiert.
+Untersuchte Vorlage: [Gabriele Cirullis 2048](https://github.com/gabrielecirulli/2048), dort [MIT mit Copyright 2014 Gabriele Cirulli](https://github.com/gabrielecirulli/2048/blob/master/LICENSE.txt). Die Vorlage nennt 1024, Samings 2048 und Threes als Vorgeschichte. Obst-Fusion folgt dem Spielprinzip, übernimmt daraus jedoch keine Code-, Bild- oder Audiodateien. Engine, UI, SVG-Früchte, Animation und Speicherung wurden eigenständig implementiert.
 
 Eigener Code und technische Dokumentation: [MIT](LICENSE). Künstlerische Rasterbilder und persönlichkeitsbezogene Motive: [gesonderte Hinweise](ASSET-LICENSE.md). Eigenes Titelmotiv: integriertes Imagegen; genaue Herkunft und Prompt: [docs/ART.md](docs/ART.md).
 
@@ -85,8 +85,14 @@ Veröffentlicht und live geprüft. Details, Prüfgrenzen und echte Spielansichte
 
 ## Öffentliche Adressen seit 28. November 2026
 
-Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/gartenwache, https://obst.party/fruchtfusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
+Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/gartenwache, https://obst.party/obst-fusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
 
 Der Worker `obst-party` ist der öffentliche Einstieg und ruft die drei eigenständigen Spiele über interne Cloudflare Service Bindings auf. Die Spiele behalten ihre eigenen Repositories und automatischen Workers Builds; Aktualisierungen benötigen keinen neuen Build der Spielhalle. Alle vier Wrangler-Konfigurationen setzen `workers_dev: false` und `preview_urls: false`. Es werden keine öffentlichen Ersatzadressen oder externen Proxy-Fetches verwendet.
 
 Spielstände verwenden denselben Ursprung obst.party und getrennte lokale Schlüssel je Spiel. Zuvor unter einer alten Worker-Adresse gespeicherte Daten werden durch den Ursprungswechsel nicht automatisch übertragen. Die Merken-Funktionen bleiben freiwillig. Ein neues Spiel erhält künftig ebenfalls einen obst.party-Pfad und einen ausschließlich intern erreichbaren Worker.
+
+## Neuer Spielname – 28. November 2026
+
+Auf Marios Wunsch beginnen alle Spiele mit „Obst“. Fruchtfusion heißt jetzt **Obst-Fusion**. Die öffentliche Adresse ist https://obst.party/obst-fusion. Der frühere Pfad `/fruchtfusion` und seine Unterseiten werden durch den obst-party-Worker dauerhaft mit HTTP 308 weitergeleitet. Das Repository und der interne Worker heißen weiterhin `fruchtfusion`; bestehende lokale Speicherschlüssel bleiben unverändert, damit gemerkte Fortschritte auf obst.party erhalten bleiben.
+
+Navigation, Titel, OpenGraph und Teile-Links verwenden den neuen Namen und Pfad. Ein neues Titelmotiv liegt als separate Datei vor: [Prompt und Herkunft](docs/RENAME-ART.md). Die 2048-Spielregeln bleiben gleich. Der gemeinsame Footer ergänzt OBST ’n PLOPP. Öffentliche workers.dev-Adressen und Versionsvorschauen bleiben deaktiviert.

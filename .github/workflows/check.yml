@@ -1,4 +1,4 @@
-name: Fruchtfusion prüfen
+name: Obst-Fusion prüfen
 on: [push, pull_request]
 permissions:
   contents: read
