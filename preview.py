@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parent/'dist'
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT),**kwargs)
     def translate_path(self,path):
+        if path=='/fruchtfusion' or path.startswith('/fruchtfusion/') or path.startswith('/fruchtfusion?'):path=path[len('/fruchtfusion'):] or '/'
         translated=super().translate_path(path)
         if not Path(urlsplit(path).path).suffix and Path(translated+'.html').is_file():return translated+'.html'
         return translated

@@ -2,7 +2,7 @@
 
 **Eine kleine Pause. Eine große Frucht.** Ein liebevoll gestaltetes Verschiebe-Puzzle von Mario & Aik nach dem bekannten 2048-Prinzip.
 
-- Spiel: [fruchtfusion.marioobst.workers.dev](https://fruchtfusion.marioobst.workers.dev/)
+- Spiel: [obst.party/fruchtfusion](https://obst.party/fruchtfusion/)
 - Spieleübersicht: [obst.party](https://obst.party/)
 - Repository: [marioobst/fruchtfusion](https://github.com/marioobst/fruchtfusion)
 - Hosting: ausschließlich **Cloudflare Workers**, automatische Veröffentlichung aus GitHub.
@@ -30,7 +30,7 @@ npm run check
 npm run preview
 ```
 
-Vorschau: `http://127.0.0.1:8793`. Nach Änderungen erneut bauen und neu laden. Der lokale Server bildet saubere HTML-Routen, 404 und Sicherheitsheader nach.
+Vorschau: `http://127.0.0.1:8793/fruchtfusion`. Nach Änderungen erneut bauen und neu laden. Der lokale Server bildet saubere HTML-Routen, 404 und Sicherheitsheader nach.
 
 ```text
 engine.mjs         Unveränderliche Spielzüge, Verschmelzungen, Zufall, Validierung
@@ -54,7 +54,7 @@ docs/             Bildherkunft und Veröffentlichung
 
 ## Automatische Veröffentlichung
 
-Cloudflare Workers mit dem GitHub-Repository verbinden. Worker-Name `fruchtfusion`, Produktionsbranch `main`, Stammverzeichnis `/`, Build-Befehl `npm run check`, Bereitstellungsbefehl `npx wrangler@4.169.0 deploy`. Vorschau-Builds bleiben aus; `wrangler.jsonc` deaktiviert Versionsvorschau-URLs und aktiviert die öffentliche workers.dev-Spieladresse. Beobachtbarkeit ist für diesen statischen Worker deaktiviert.
+Cloudflare Workers mit dem GitHub-Repository verbinden. Worker-Name `fruchtfusion`, Produktionsbranch `main`, Stammverzeichnis `/`, Build-Befehl `npm run check`, Bereitstellungsbefehl `npx wrangler@4.169.0 deploy`. Vorschau-Builds bleiben aus; `wrangler.jsonc` deaktiviert Versionsvorschau-URLs und deaktiviert die öffentliche workers.dev-Spieladresse. Beobachtbarkeit ist für diesen statischen Worker deaktiviert.
 
 `npm run check` prüft zuerst die Spielregeln und Speicherung, erzeugt dann die Website und prüft Metadaten, lokale Links, SVG-IDs, Sicherheitsrichtlinien, gemeinsame Footer und Assetgrößen. Nur nach erfolgreichem Build wird veröffentlicht. GitHub Actions führt dieselben Prüfungen bei Pushes und Pull Requests aus. Keine Tokens oder Zugangsdaten ins Repository schreiben. Keine Cloudflare-Pages-Veröffentlichung verwenden.
 
@@ -81,3 +81,12 @@ Mario gibt Idee, Richtung und Gestaltung vor und übernimmt die Verantwortung; A
 Zwölf Regel- und Speichertests bestanden. Browser-Vorschau mit echten Richtungstasten, 32 Tastaturzügen, Rückgängig-Vergleich des vollständigen Felds, Wischgeste, Speicherung über Neuladen, Opt-out und Link-Kopie geprüft. Keine Browserfehler oder Warnungen im geprüften Ablauf. Responsive Gestaltung für Handy, Tablet und Desktop; die Informationsseiten tragen denselben Footer. Native Betriebssystem-Teilen-Dialoge und physische Mobilgeräte wurden nicht getestet.
 
 Veröffentlicht und live geprüft. Details, Prüfgrenzen und echte Spielansichten stehen in [docs/RELEASE.md](docs/RELEASE.md). Die Spielkarte auf obst.party und der gemeinsame Footer verbinden alle drei Spiele.
+
+
+## Öffentliche Adressen seit 28. November 2026
+
+Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/gartenwache, https://obst.party/fruchtfusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
+
+Der Worker `obst-party` ist der öffentliche Einstieg und ruft die drei eigenständigen Spiele über interne Cloudflare Service Bindings auf. Die Spiele behalten ihre eigenen Repositories und automatischen Workers Builds; Aktualisierungen benötigen keinen neuen Build der Spielhalle. Alle vier Wrangler-Konfigurationen setzen `workers_dev: false` und `preview_urls: false`. Es werden keine öffentlichen Ersatzadressen oder externen Proxy-Fetches verwendet.
+
+Spielstände verwenden denselben Ursprung obst.party und getrennte lokale Schlüssel je Spiel. Zuvor unter einer alten Worker-Adresse gespeicherte Daten werden durch den Ursprungswechsel nicht automatisch übertragen. Die Merken-Funktionen bleiben freiwillig. Ein neues Spiel erhält künftig ebenfalls einen obst.party-Pfad und einen ausschließlich intern erreichbaren Worker.
