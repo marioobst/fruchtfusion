@@ -1,7 +1,32 @@
 {
-  "cover.jpg": { "width": 1200, "height": 630, "type": "image/jpeg" },
-  "mario-garden.webp": { "width": 1536, "height": 1024, "type": "image/webp" },
-  "aik-garden.webp": { "width": 1536, "height": 1024, "type": "image/webp" },
-  "together-garden.webp": { "width": 1536, "height": 1024, "type": "image/webp" },
-  "versus-garden.webp": { "width": 1536, "height": 1024, "type": "image/webp" }
+  "cover.jpg": {
+    "width": 1200,
+    "height": 630,
+    "type": "image/jpeg"
+  },
+  "mario-garden.webp": {
+    "width": 1536,
+    "height": 1024,
+    "type": "image/webp"
+  },
+  "aik-garden.webp": {
+    "width": 1536,
+    "height": 1024,
+    "type": "image/webp"
+  },
+  "together-garden.webp": {
+    "width": 1536,
+    "height": 1024,
+    "type": "image/webp"
+  },
+  "versus-garden.webp": {
+    "width": 1536,
+    "height": 1024,
+    "type": "image/webp"
+  },
+  "obst-fusion-cover.jpg": {
+    "width": 1200,
+    "height": 630,
+    "type": "image/jpeg"
+  }
 }
