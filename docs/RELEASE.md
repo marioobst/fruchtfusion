@@ -28,3 +28,7 @@ Der erste Workers-Build hat die zwölf Tests und Paketprüfung bestanden; erste 
 [Mobile Spielansicht](screenshot-mobile.jpg). Die Screenshots zeigen echte, im integrierten Browser gespielte Runden; die Spielfelder wurden nicht als Mockup aufgebaut.
 
 Die Größenprüfung simuliert Browser-Viewports. Keine Tests auf physischen iOS-/Android-Geräten; native Betriebssystem-Teilen-Dialoge wurden nicht geprüft. Sieg- und Spielende-Regeln wurden automatisiert geprüft, jedoch nicht durch eine vollständige menschlich gespielte Live-Runde bis 2048. Vollständig nichtvisuelle Spielbarkeit wird nicht behauptet.
+
+## Spielnamen und fünftes Spiel – 28. November 2026
+
+Gemeinsamer Footer mit Obstgartenwache, Obst-Fusion, Obst-Rallye, Obstfangen! und OBST ’n PLOPP. Neue öffentliche Pfade werden vom obst-party-Worker bereitgestellt; bisherige Pfade leiten mit HTTP 308 weiter. Bestehende Spielregeln und Speicherkennungen bleiben unverändert. Tests und Veröffentlichungspaket wurden lokal mit npm run check geprüft. Neue Titelmotive sind separat samt Bildprompts dokumentiert.
