@@ -96,3 +96,9 @@ Spielstände verwenden denselben Ursprung obst.party und getrennte lokale Schlü
 Auf Marios Wunsch beginnen alle Spiele mit „Obst“. Fruchtfusion heißt jetzt **Obst-Fusion**. Die öffentliche Adresse ist https://obst.party/obst-fusion. Der frühere Pfad `/fruchtfusion` und seine Unterseiten werden durch den obst-party-Worker dauerhaft mit HTTP 308 weitergeleitet. Das Repository und der interne Worker heißen weiterhin `fruchtfusion`; bestehende lokale Speicherschlüssel bleiben unverändert, damit gemerkte Fortschritte auf obst.party erhalten bleiben.
 
 Navigation, Titel, OpenGraph und Teile-Links verwenden den neuen Namen und Pfad. Ein neues Titelmotiv liegt als separate Datei vor: [Prompt und Herkunft](docs/RENAME-ART.md). Die 2048-Spielregeln bleiben gleich. Der gemeinsame Footer ergänzt OBST ’n PLOPP. Öffentliche workers.dev-Adressen und Versionsvorschauen bleiben deaktiviert.
+
+## Kontakt und Datenschutz – 10. Dezember 2026
+
+Impressum und Datenschutz verwenden Marios neue Autorenglück-Zustellanschrift und `party@marioobst.com`; die persönliche Telefonnummer ist entfernt. Das Impressum enthält ein kleines Formular mit freiwilligem Namen sowie E-Mail und Nachricht als Pflichtfeldern. `contact-form.mjs`, `contact.js` und `contact.css` liegen eigenständig in diesem Repository (bei Obstgartenwache unter `src/`). Der Build übernimmt sie und erlaubt über die CSP ausschließlich Formularübermittlungen zum eigenen Ursprung.
+
+Der öffentliche obst-party-Worker verarbeitet den POST unter dem Spielpfad über seine gemeinsame Kontaktfunktion; der private Spiele-Worker benötigt kein eigenes E-Mail-Binding. Lokale Spielzustände, freiwillige Speicherschlüssel und Toneinstellungen bleiben unverändert. Mario hat die gemeinsame Veröffentlichung mit dem Portal und dessen eingeschränktem E-Mail-/Rate-Limit-Binding am 10. Dezember 2026 freigegeben.

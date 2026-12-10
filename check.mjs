@@ -4,5 +4,5 @@ for(const file of files.filter(f=>f.endsWith('.html'))){const html=await readFil
 assert.equal(new Set(footers).size,1,'shared footer on all pages');assert.ok(footers[0]);
 for(const name of files)assert.ok((await stat(new URL(name,dist))).size<2*1024*1024,name+' budget');
 for(const file of ['app.mjs','site.mjs','engine.mjs','storage.mjs'])assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket\(/.test(await readFile(new URL(file,dist),'utf8')),file+' local-only runtime');
-assert.ok(headers.includes("connect-src 'none'"));const deployment=JSON.parse(await readFile(new URL('wrangler.jsonc',import.meta.url),'utf8'));assert.equal(deployment.workers_dev,false,'no public workers.dev route');assert.equal(deployment.preview_urls,false,'no version preview URLs');
+assert.ok(headers.includes("connect-src 'self'"));assert.ok(headers.includes("form-action 'self'"));const deployment=JSON.parse(await readFile(new URL('wrangler.jsonc',import.meta.url),'utf8'));assert.equal(deployment.workers_dev,false,'no public workers.dev route');assert.equal(deployment.preview_urls,false,'no version preview URLs');
 console.log('Verified 6 pages: metadata, CSP, links, SVG IDs, shared footer, sharing order, asset budgets and local-only runtime.');
